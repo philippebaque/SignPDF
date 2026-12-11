@@ -131,6 +131,8 @@ jobs:
 
           mkdir -p homebrew-tap/Casks
           cat > homebrew-tap/Casks/signpdf.rb <<EOF
+          # frozen_string_literal: true
+
           cask "signpdf" do
             arch arm: "arm64", intel: "x64"
 
@@ -148,6 +150,8 @@ jobs:
               strategy :github_latest
             end
 
+            depends_on :macos
+
             app "SignPDF.app"
 
             zap trash: [
@@ -155,6 +159,12 @@ jobs:
               "~/Library/Preferences/com.philippebaque.signpdf.plist",
               "~/Library/Saved Application State/com.philippebaque.signpdf.savedState",
             ]
+
+            caveats <<~EOS
+              This app is not notarized with an Apple Developer ID.
+              If macOS Gatekeeper blocks the first launch, run:
+                xattr -cr "/Applications/SignPDF.app"
+            EOS
           end
           EOF
 
