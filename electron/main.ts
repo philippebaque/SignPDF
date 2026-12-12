@@ -15,6 +15,7 @@ import {
   testGithubConnection,
   uploadGithubSignature,
 } from './githubService';
+import { checkLatestRelease } from './updateService';
 
 let mainWindow: BrowserWindow | null = null;
 
@@ -169,6 +170,15 @@ function registerIpcHandlers(): void {
     if (/^https:\/\//i.test(url)) {
       await shell.openExternal(url);
     }
+  });
+
+  ipcMain.handle('app:checkForUpdates', () => checkLatestRelease(app.getVersion()));
+
+  ipcMain.handle('app:downloadUpdateAndQuit', async (_event, url: string) => {
+    if (/^https:\/\//i.test(url)) {
+      await shell.openExternal(url);
+    }
+    app.quit();
   });
 }
 

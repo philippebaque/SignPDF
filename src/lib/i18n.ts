@@ -106,9 +106,33 @@ export interface Translations {
     whatItDoesBody: string[];
     howToUseTitle: string;
     howToUseSteps: { title: string; desc: string }[];
+    githubGuideTitle: string;
+    githubGuideIntro: string;
+    githubGuideSteps: { title: string; desc: string }[];
+    githubFieldsTitle: string;
+    githubFields: { field: string; desc: string }[];
     tipsTitle: string;
     tips: string[];
+    aboutTitle: string;
+    authorLabel: string;
+    emailLabel: string;
+    versionLabel: string;
+    versionDateLabel: string;
+    checkUpdatesBtn: string;
+    checkingUpdates: string;
+    upToDateMsg: string;
+    updateErrorMsg: string;
     closeBtn: string;
+  };
+  updateModal: {
+    title: string;
+    subtitle: string;
+    currentVersionLabel: string;
+    newVersionLabel: string;
+    downloadLinkLabel: string;
+    downloadAndQuitBtn: string;
+    openReleaseBtn: string;
+    laterBtn: string;
   };
   errors: {
     prefix: string;
@@ -245,7 +269,71 @@ export const TRANSLATIONS: Record<AppLanguage, Translations> = {
         'Les signatures apposées conservent la netteté vectorielle du PDF d’origine.',
         'Vous pouvez aussi sauvegarder une signature fraîchement détourée directement dans votre dépôt GitHub privé.',
       ],
+      githubGuideTitle: 'Guide débutant : configurer un dépôt GitHub privé de signatures',
+      githubGuideIntro:
+        'Suivez ces étapes pas à pas (même sans expérience GitHub) pour stocker et partager vos signatures entre tous vos ordinateurs :',
+      githubGuideSteps: [
+        {
+          title: 'Étape 1 — Créer un compte GitHub (si vous n’en avez pas)',
+          desc: 'Rendez-vous sur https://github.com/signup, entrez votre adresse e-mail, créez un mot de passe et choisissez votre identifiant GitHub (appelé ensuite « owner », ex. philippebaque).',
+        },
+        {
+          title: 'Étape 2 — Créer un dépôt privé pour vos signatures',
+          desc: 'Connecté sur GitHub, ouvrez https://github.com/new. Saisissez un nom (ex. signatures), sélectionnez obligatoirement « Private » (Privé) pour que personne d’autre ne voie vos signatures, cochez « Add a README file » (pour créer la branche main), puis cliquez sur « Create repository ».',
+        },
+        {
+          title: 'Étape 3 — Générer une clé d’accès (Fine-grained PAT)',
+          desc: 'Ouvrez https://github.com/settings/personal-access-tokens/new. Donnez un nom (ex. signpdf-signatures), choisissez une durée d’expiration, sélectionnez « Only select repositories » et choisissez uniquement votre dépôt « signatures ». Cliquez sur « + Add permissions », recherchez « Contents », cochez-le et passez-le sur « Read and write » (ou « Read-only » pour lecture seule). Cliquez sur « Generate token » et copiez immédiatement la clé (github_pat_...).',
+        },
+        {
+          title: 'Étape 4 — Renseigner ces paramètres dans SignPDF',
+          desc: 'Dans SignPDF, cliquez sur le bouton « Dépôt GitHub » en haut à droite, remplissez les champs décrits ci-dessous, cliquez sur « Tester la connexion » (doit afficher Connecté avec succès) puis sur « Enregistrer ».',
+        },
+        {
+          title: 'Étape 5 — Ajouter et partager vos signatures',
+          desc: 'Vous pouvez déposer des images directement sur GitHub (« Add file » → « Upload files ») ou ouvrir une image locale dans SignPDF, la détourer et cliquer sur « Sauvegarder dans GitHub ». Sur un autre ordinateur, entrez le même dépôt et la même clé pour tout retrouver.',
+        },
+      ],
+      githubFieldsTitle: 'Détail des paramètres à saisir dans SignPDF',
+      githubFields: [
+        {
+          field: 'Dépôt (owner/repo)',
+          desc: 'Votre identifiant GitHub suivi d’un slash et du nom du dépôt. Exemple : philippebaque/signatures (ne pas mettre « .git »).',
+        },
+        {
+          field: 'Branche',
+          desc: 'Le nom de la branche du dépôt, par défaut « main ».',
+        },
+        {
+          field: 'Dossier (optionnel)',
+          desc: 'Sous-dossier contenant les images (ex. signatures/perso). Laissez vide si vos images sont à la racine du dépôt.',
+        },
+        {
+          field: 'Personal Access Token (PAT)',
+          desc: 'La clé secrète générée à l’étape 3 (commençant par github_pat_... ou ghp_...). Elle est chiffrée localement dans le trousseau de votre ordinateur.',
+        },
+      ],
+      aboutTitle: 'À propos & Mises à jour',
+      authorLabel: 'Auteur',
+      emailLabel: 'E-mail',
+      versionLabel: 'Version',
+      versionDateLabel: 'Date de la version',
+      checkUpdatesBtn: 'Vérifier les mises à jour',
+      checkingUpdates: 'Vérification en cours...',
+      upToDateMsg: 'Vous utilisez la dernière version disponible.',
+      updateErrorMsg: 'Impossible de vérifier les mises à jour :',
       closeBtn: 'Fermer',
+    },
+    updateModal: {
+      title: 'Nouvelle version disponible !',
+      subtitle:
+        'Une mise à jour de SignPDF est prête au téléchargement sur GitHub Releases.',
+      currentVersionLabel: 'Version actuelle',
+      newVersionLabel: 'Nouvelle version',
+      downloadLinkLabel: 'Lien de téléchargement',
+      downloadAndQuitBtn: 'Télécharger et quitter l’app',
+      openReleaseBtn: 'Ouvrir le lien sans quitter',
+      laterBtn: 'Plus tard',
     },
     errors: {
       prefix: 'Erreur :',
@@ -379,7 +467,70 @@ export const TRANSLATIONS: Record<AppLanguage, Translations> = {
         'All original PDF vector text and layout remain untouched.',
         'You can upload a freshly cut-out transparent PNG directly back to your private GitHub repository.',
       ],
+      githubGuideTitle: 'Beginner Guide: Setting Up a Private GitHub Signature Repo',
+      githubGuideIntro:
+        'Follow these step-by-step instructions (no prior GitHub experience required) to store and share your signatures across computers:',
+      githubGuideSteps: [
+        {
+          title: 'Step 1 — Create a GitHub account (if you do not have one)',
+          desc: 'Go to https://github.com/signup, enter your email, create a password, and choose your GitHub username (your "owner" name, e.g. philippebaque).',
+        },
+        {
+          title: 'Step 2 — Create a private repository for your signatures',
+          desc: 'While signed in, open https://github.com/new. Enter a name (e.g. signatures), select "Private" so no one else can see your signatures, check "Add a README file" (this creates the main branch), and click "Create repository".',
+        },
+        {
+          title: 'Step 3 — Generate an access token (Fine-grained PAT)',
+          desc: 'Open https://github.com/settings/personal-access-tokens/new. Enter a token name (e.g. signpdf-signatures), pick an expiration, select "Only select repositories" and choose only your "signatures" repository. Click "+ Add permissions", search for "Contents", check it, and set it to "Read and write" (or "Read-only" if you only read). Click "Generate token" and copy the key (github_pat_...) right away.',
+        },
+        {
+          title: 'Step 4 — Enter these settings in SignPDF',
+          desc: 'In SignPDF, click "GitHub Repo" in the top bar, fill in the fields detailed below, click "Test Connection" (should show Connected successfully), and click "Save".',
+        },
+        {
+          title: 'Step 5 — Add and share signatures across computers',
+          desc: 'You can upload images directly on GitHub ("Add file" -> "Upload files") or open a local image in SignPDF, remove its background, and click "Save to GitHub". Repeat the same repo and token on your other computers.',
+        },
+      ],
+      githubFieldsTitle: 'SignPDF GitHub Settings Reference',
+      githubFields: [
+        {
+          field: 'Repository (owner/repo)',
+          desc: 'Your GitHub username, a slash, and your repository name. Example: philippebaque/signatures.',
+        },
+        {
+          field: 'Branch',
+          desc: 'The branch name in your repository, defaulting to "main".',
+        },
+        {
+          field: 'Folder (optional)',
+          desc: 'Subfolder path inside the repo (e.g. signatures/work). Leave empty if images are at the repository root.',
+        },
+        {
+          field: 'Personal Access Token (PAT)',
+          desc: 'The secret token created in Step 3 (starts with github_pat_... or ghp_...). Stored encrypted locally via your OS keyring.',
+        },
+      ],
+      aboutTitle: 'About & Updates',
+      authorLabel: 'Author',
+      emailLabel: 'Email',
+      versionLabel: 'Version',
+      versionDateLabel: 'Version date',
+      checkUpdatesBtn: 'Check for updates',
+      checkingUpdates: 'Checking for updates...',
+      upToDateMsg: 'You are running the latest version.',
+      updateErrorMsg: 'Unable to check for updates:',
       closeBtn: 'Close',
+    },
+    updateModal: {
+      title: 'New Version Available!',
+      subtitle: 'A newer release of SignPDF is ready to download from GitHub Releases.',
+      currentVersionLabel: 'Current version',
+      newVersionLabel: 'New version',
+      downloadLinkLabel: 'Download link',
+      downloadAndQuitBtn: 'Download & Quit App',
+      openReleaseBtn: 'Open link without quitting',
+      laterBtn: 'Later',
     },
     errors: {
       prefix: 'Error:',
@@ -513,7 +664,70 @@ export const TRANSLATIONS: Record<AppLanguage, Translations> = {
         'Il testo e la grafica vettoriale del PDF originale restano intatti.',
         'Puoi anche caricare la firma scontornata direttamente nel tuo repository GitHub privato.',
       ],
+      githubGuideTitle: 'Guida per principianti: configurare un repository GitHub privato',
+      githubGuideIntro:
+        'Segui questi passaggi (anche senza esperienza con GitHub) per salvare e condividere le tue firme su più computer:',
+      githubGuideSteps: [
+        {
+          title: 'Passo 1 — Crea un account GitHub (se non ne hai uno)',
+          desc: 'Vai su https://github.com/signup, inserisci la tua email, scegli una password e il tuo nome utente GitHub (es. philippebaque).',
+        },
+        {
+          title: 'Passo 2 — Crea un repository privato per le firme',
+          desc: 'Apri https://github.com/new. Dai un nome (es. signatures), seleziona «Private» per mantenere private le tue firme, spunta «Add a README file» (crea il branch main) e clicca su «Create repository».',
+        },
+        {
+          title: 'Passo 3 — Genera un token di accesso (Fine-grained PAT)',
+          desc: 'Apri https://github.com/settings/personal-access-tokens/new. Dai un nome (es. signpdf-signatures), scegli la scadenza, seleziona «Only select repositories» scegliendo solo il repository «signatures». Clicca su «+ Add permissions», cerca «Contents», spuntalo e imposta «Read and write» (o «Read-only»). Clicca su «Generate token» e copia subito la chiave (github_pat_...).',
+        },
+        {
+          title: 'Passo 4 — Inserisci questi parametri in SignPDF',
+          desc: 'In SignPDF clicca su «Repo GitHub», compila i campi qui sotto, clicca su «Verifica connessione» e poi su «Salva».',
+        },
+        {
+          title: 'Passo 5 — Aggiungi e condividi le firme',
+          desc: 'Puoi caricare immagini su GitHub oppure scontornare una firma locale in SignPDF e cliccare su «Salva su GitHub». Sugli altri computer usa lo stesso repository e lo stesso token.',
+        },
+      ],
+      githubFieldsTitle: 'Dettaglio dei parametri da inserire in SignPDF',
+      githubFields: [
+        {
+          field: 'Repository (owner/repo)',
+          desc: 'Nome utente GitHub seguito da / e nome del repository. Esempio: philippebaque/signatures.',
+        },
+        {
+          field: 'Branch',
+          desc: 'Nome del branch del repository, di default «main».',
+        },
+        {
+          field: 'Cartella (opzionale)',
+          desc: 'Sottocartella delle immagini (es. signatures/lavoro). Lascia vuoto per la radice.',
+        },
+        {
+          field: 'Personal Access Token (PAT)',
+          desc: 'La chiave segreta creata al passo 3 (github_pat_... o ghp_...), cifrata localmente nel portachiavi del sistema.',
+        },
+      ],
+      aboutTitle: 'Informazioni & Aggiornamenti',
+      authorLabel: 'Autore',
+      emailLabel: 'Email',
+      versionLabel: 'Versione',
+      versionDateLabel: 'Data della versione',
+      checkUpdatesBtn: 'Controlla aggiornamenti',
+      checkingUpdates: 'Controllo in corso...',
+      upToDateMsg: 'Stai usando l’ultima versione disponibile.',
+      updateErrorMsg: 'Impossibile controllare gli aggiornamenti:',
       closeBtn: 'Chiudi',
+    },
+    updateModal: {
+      title: 'Nuova versione disponibile!',
+      subtitle: 'È disponibile un aggiornamento di SignPDF su GitHub Releases.',
+      currentVersionLabel: 'Versione attuale',
+      newVersionLabel: 'Nuova versione',
+      downloadLinkLabel: 'Link per il download',
+      downloadAndQuitBtn: 'Scarica e chiudi l’app',
+      openReleaseBtn: 'Apri il link senza chiudere',
+      laterBtn: 'Più tardi',
     },
     errors: {
       prefix: 'Errore:',
@@ -647,7 +861,70 @@ export const TRANSLATIONS: Record<AppLanguage, Translations> = {
         'Vektortexte und Layout des PDFs bleiben unverändert scharf.',
         'Freigestellte PNG-Signaturen können direkt zurück in Ihr privates GitHub-Repository gespeichert werden.',
       ],
+      githubGuideTitle: 'Einsteiger-Anleitung: Privates GitHub-Signatur-Repository einrichten',
+      githubGuideIntro:
+        'Folgen Sie diesen Schritten (auch ohne GitHub-Vorkenntnisse), um Ihre Signaturen zwischen mehreren Computern zu teilen:',
+      githubGuideSteps: [
+        {
+          title: 'Schritt 1 — GitHub-Konto erstellen (falls noch nicht vorhanden)',
+          desc: 'Öffnen Sie https://github.com/signup, geben Sie Ihre E-Mail-Adresse ein, wählen Sie ein Passwort und einen GitHub-Benutzernamen (z. B. philippebaque).',
+        },
+        {
+          title: 'Schritt 2 — Privates Repository für Signaturen anlegen',
+          desc: 'Öffnen Sie https://github.com/new. Vergeben Sie einen Namen (z. B. signatures), wählen Sie zwingend „Private“, haken Sie „Add a README file“ an (legt den Branch main an) und klicken Sie auf „Create repository“.',
+        },
+        {
+          title: 'Schritt 3 — Zugriffstoken erstellen (Fine-grained PAT)',
+          desc: 'Öffnen Sie https://github.com/settings/personal-access-tokens/new. Vergeben Sie einen Namen (z. B. signpdf-signatures), eine Laufzeit, wählen Sie „Only select repositories“ → nur „signatures“. Klicken Sie auf „+ Add permissions“, suchen Sie „Contents“, wählen Sie es aus und stellen Sie es auf „Read and write“ (oder „Read-only“). Klicken Sie auf „Generate token“ und kopieren Sie den Schlüssel (github_pat_...) sofort.',
+        },
+        {
+          title: 'Schritt 4 — Parameter in SignPDF eintragen',
+          desc: 'Klicken Sie in SignPDF auf „GitHub-Repo“, tragen Sie die unten erklärten Felder ein, klicken Sie auf „Verbindung testen“ und anschließend auf „Speichern“.',
+        },
+        {
+          title: 'Schritt 5 — Signaturen hinzufügen und teilen',
+          desc: 'Laden Sie Bilder direkt auf GitHub hoch oder speichern Sie eine in SignPDF freigestellte Signatur über „Auf GitHub speichern“. Auf weiteren Computern nutzen Sie dasselbe Repository und Token.',
+        },
+      ],
+      githubFieldsTitle: 'Alle Parameter in SignPDF im Detail',
+      githubFields: [
+        {
+          field: 'Repository (owner/repo)',
+          desc: 'Ihr GitHub-Benutzername, ein Schrägstrich und der Repository-Name. Beispiel: philippebaque/signatures.',
+        },
+        {
+          field: 'Branch',
+          desc: 'Name des Branches im Repository, standardmäßig „main“.',
+        },
+        {
+          field: 'Ordner (optional)',
+          desc: 'Unterordner für Bilder (z. B. signatures/buero). Leer lassen, wenn die Bilder direkt im Hauptverzeichnis liegen.',
+        },
+        {
+          field: 'Personal Access Token (PAT)',
+          desc: 'Der in Schritt 3 erzeugte geheime Schlüssel (github_pat_... oder ghp_...), lokal im System-Schlüsselbund verschlüsselt.',
+        },
+      ],
+      aboutTitle: 'Über SignPDF & Updates',
+      authorLabel: 'Autor',
+      emailLabel: 'E-Mail',
+      versionLabel: 'Version',
+      versionDateLabel: 'Versionsdatum',
+      checkUpdatesBtn: 'Nach Updates suchen',
+      checkingUpdates: 'Suche nach Updates...',
+      upToDateMsg: 'Sie verwenden bereits die neueste Version.',
+      updateErrorMsg: 'Update-Prüfung fehlgeschlagen:',
       closeBtn: 'Schließen',
+    },
+    updateModal: {
+      title: 'Neue Version verfügbar!',
+      subtitle: 'Eine neue Version von SignPDF steht auf GitHub Releases zum Download bereit.',
+      currentVersionLabel: 'Aktuelle Version',
+      newVersionLabel: 'Neue Version',
+      downloadLinkLabel: 'Download-Link',
+      downloadAndQuitBtn: 'Herunterladen & App beenden',
+      openReleaseBtn: 'Link öffnen ohne zu beenden',
+      laterBtn: 'Später',
     },
     errors: {
       prefix: 'Fehler:',
@@ -781,7 +1058,70 @@ export const TRANSLATIONS: Record<AppLanguage, Translations> = {
         'El texto y los vectores del PDF original mantienen su nitidez intacta.',
         'Puedes guardar una firma recién recortada directamente en tu repositorio privado de GitHub.',
       ],
+      githubGuideTitle: 'Guía para principiantes: configurar un repositorio privado de firmas en GitHub',
+      githubGuideIntro:
+        'Sigue estos pasos (aunque nunca hayas usado GitHub) para guardar y compartir tus firmas entre varios ordenadores:',
+      githubGuideSteps: [
+        {
+          title: 'Paso 1 — Crear una cuenta de GitHub (si aún no tienes una)',
+          desc: 'Ve a https://github.com/signup, introduce tu correo electrónico, crea una contraseña y elige tu nombre de usuario de GitHub (ej. philippebaque).',
+        },
+        {
+          title: 'Paso 2 — Crear un repositorio privado para tus firmas',
+          desc: 'Inicia sesión y abre https://github.com/new. Ponle un nombre (ej. signatures), marca obligatoriamente «Private» para que nadie más vea tus firmas, marca «Add a README file» (crea la rama main) y pulsa «Create repository».',
+        },
+        {
+          title: 'Paso 3 — Generar un token de acceso (Fine-grained PAT)',
+          desc: 'Abre https://github.com/settings/personal-access-tokens/new. Pon un nombre (ej. signpdf-signatures), elige caducidad, selecciona «Only select repositories» y marca solo tu repositorio «signatures». Pulsa «+ Add permissions», busca «Contents», márcalo y ponlo en «Read and write» (o «Read-only»). Pulsa «Generate token» y copia la clave (github_pat_...) de inmediato.',
+        },
+        {
+          title: 'Paso 4 — Introducir estos parámetros en SignPDF',
+          desc: 'En SignPDF pulsa el botón «Repo GitHub», rellena los campos explicados abajo, pulsa «Probar conexión» y luego «Guardar».',
+        },
+        {
+          title: 'Paso 5 — Añadir y compartir firmas',
+          desc: 'Puedes subir imágenes directamente en GitHub o abrir una imagen local en SignPDF, recortar el fondo y pulsar «Guardar en GitHub». En otro ordenador usa el mismo repositorio y el mismo token.',
+        },
+      ],
+      githubFieldsTitle: 'Detalle de los parámetros a rellenar en SignPDF',
+      githubFields: [
+        {
+          field: 'Repositorio (owner/repo)',
+          desc: 'Tu usuario de GitHub, una barra y el nombre del repositorio. Ejemplo: philippebaque/signatures.',
+        },
+        {
+          field: 'Rama',
+          desc: 'Nombre de la rama del repositorio, por defecto «main».',
+        },
+        {
+          field: 'Carpeta (opcional)',
+          desc: 'Subcarpeta con las imágenes (ej. signatures/trabajo). Déjalo vacío si están en la raíz.',
+        },
+        {
+          field: 'Personal Access Token (PAT)',
+          desc: 'La clave secreta creada en el paso 3 (github_pat_... o ghp_...), cifrada localmente en el llavero del sistema.',
+        },
+      ],
+      aboutTitle: 'Acerca de & Actualizaciones',
+      authorLabel: 'Autor',
+      emailLabel: 'Correo',
+      versionLabel: 'Versión',
+      versionDateLabel: 'Fecha de versión',
+      checkUpdatesBtn: 'Buscar actualizaciones',
+      checkingUpdates: 'Buscando actualizaciones...',
+      upToDateMsg: 'Ya estás usando la última versión disponible.',
+      updateErrorMsg: 'No se pudieron buscar actualizaciones:',
       closeBtn: 'Cerrar',
+    },
+    updateModal: {
+      title: '¡Nueva versión disponible!',
+      subtitle: 'Hay una nueva versión de SignPDF lista para descargar en GitHub Releases.',
+      currentVersionLabel: 'Versión actual',
+      newVersionLabel: 'Nueva versión',
+      downloadLinkLabel: 'Enlace de descarga',
+      downloadAndQuitBtn: 'Descargar y salir de la app',
+      openReleaseBtn: 'Abrir enlace sin salir',
+      laterBtn: 'Más tarde',
     },
     errors: {
       prefix: 'Error:',

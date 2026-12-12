@@ -1,6 +1,6 @@
 {
   "name": "signpdf",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Visual PDF signature placement app with signature background removal and private GitHub signature library support",
   "author": "Philippe BAQUÉ <philippe@baque.fr>",
   "license": "MIT",

@@ -45,6 +45,16 @@ export interface GithubConnectionStatus {
   error?: string;
 }
 
+export interface UpdateCheckResult {
+  updateAvailable: boolean;
+  currentVersion: string;
+  latestVersion: string;
+  publishedAt?: string;
+  releaseUrl: string;
+  downloadUrl: string;
+  error?: string;
+}
+
 const api = {
   openPdf: (): Promise<OpenedPdfFile | null> => ipcRenderer.invoke('dialog:openPdf'),
   readPdfPath: (filePath: string): Promise<OpenedPdfFile> =>
@@ -83,6 +93,9 @@ const api = {
     ipcRenderer.invoke('github:uploadSignature', fileName, pngBytes),
 
   openExternal: (url: string): Promise<void> => ipcRenderer.invoke('shell:openExternal', url),
+  checkForUpdates: (): Promise<UpdateCheckResult> => ipcRenderer.invoke('app:checkForUpdates'),
+  downloadUpdateAndQuit: (url: string): Promise<void> =>
+    ipcRenderer.invoke('app:downloadUpdateAndQuit', url),
 };
 
 contextBridge.exposeInMainWorld('signPdfApi', api);

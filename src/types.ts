@@ -45,6 +45,16 @@ export interface GithubConnectionStatus {
   error?: string;
 }
 
+export interface UpdateCheckResult {
+  updateAvailable: boolean;
+  currentVersion: string;
+  latestVersion: string;
+  publishedAt?: string;
+  releaseUrl: string;
+  downloadUrl: string;
+  error?: string;
+}
+
 export interface SignPdfBridge {
   openPdf: () => Promise<OpenedPdfFile | null>;
   readPdfPath: (filePath: string) => Promise<OpenedPdfFile>;
@@ -80,6 +90,8 @@ export interface SignPdfBridge {
   ) => Promise<{ path: string; sha: string }>;
 
   openExternal: (url: string) => Promise<void>;
+  checkForUpdates: () => Promise<UpdateCheckResult>;
+  downloadUpdateAndQuit: (url: string) => Promise<void>;
 }
 
 declare global {

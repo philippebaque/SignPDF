@@ -25,10 +25,12 @@ import { SignaturePicker } from './components/SignaturePicker';
 import { PagePlacer } from './components/PagePlacer';
 import { GithubSettingsModal } from './components/GithubSettingsModal';
 import { HelpModal } from './components/HelpModal';
+import { UpdateModal } from './components/UpdateModal';
 import type {
   CutoutSignature,
   LoadedSignatureSource,
   PublicGithubConfig,
+  UpdateCheckResult,
 } from './types';
 
 type WorkflowStep = 'pages' | 'signature' | 'place';
@@ -49,6 +51,7 @@ export function App() {
     useState<PublicGithubConfig>(DEFAULT_GITHUB_CONFIG);
   const [showGithubModal, setShowGithubModal] = useState(false);
   const [showHelpModal, setShowHelpModal] = useState(false);
+  const [availableUpdate, setAvailableUpdate] = useState<UpdateCheckResult | null>(null);
 
   const [pdfName, setPdfName] = useState<string | null>(null);
   const [pdfBytes, setPdfBytes] = useState<Uint8Array | null>(null);
@@ -83,6 +86,17 @@ export function App() {
       })
       .catch(() => {
         // Ignore startup config read error
+      });
+
+    void window.signPdfApi
+      .checkForUpdates()
+      .then((res) => {
+        if (res.updateAvailable) {
+          setAvailableUpdate(res);
+        }
+      })
+      .catch(() => {
+        // Silent fail if offline
       });
   }, []);
 
@@ -403,7 +417,19 @@ export function App() {
       )}
 
       {showHelpModal && (
-        <HelpModal t={t} onClose={() => setShowHelpModal(false)} />
+        <HelpModal
+          t={t}
+          onClose={() => setShowHelpModal(false)}
+          onUpdateFound={(res) => setAvailableUpdate(res)}
+        />
+      )}
+
+      {availableUpdate && (
+        <UpdateModal
+          t={t}
+          update={availableUpdate}
+          onClose={() => setAvailableUpdate(null)}
+        />
       )}
     </div>
   );
