@@ -407,6 +407,12 @@ export function App() {
         )}
       </main>
 
+      <footer className="app-footer">
+        <span>
+          Philippe BAQUÉ — philippe@baque.fr · v{__APP_VERSION__} ({__APP_BUILD_DATE__})
+        </span>
+      </footer>
+
       {showGithubModal && (
         <GithubSettingsModal
           config={githubConfig}
