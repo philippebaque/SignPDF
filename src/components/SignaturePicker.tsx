@@ -64,6 +64,8 @@ export function SignaturePicker({
   const [previewBg, setPreviewBg] = useState<'checkerboard' | 'white'>('checkerboard');
   const [uploadingGithub, setUploadingGithub] = useState(false);
   const [uploadSuccessMsg, setUploadSuccessMsg] = useState<string | null>(null);
+  const [showSaveGithubForm, setShowSaveGithubForm] = useState(false);
+  const [saveGithubFilename, setSaveGithubFilename] = useState('');
 
   const isGithubConfigured = Boolean(githubConfig.repo.trim() && githubConfig.hasToken);
 
@@ -81,7 +83,7 @@ export function SignaturePicker({
   }
 
   useEffect(() => {
-    if (sourceTab === 'github' && isGithubConfigured && repoItems.length === 0) {
+    if (sourceTab === 'github' && isGithubConfigured) {
       void loadGithubList();
     }
   }, [sourceTab, isGithubConfigured]);
@@ -174,23 +176,28 @@ export function SignaturePicker({
     }
   }
 
-  async function handleSaveToGithub() {
+  function openSaveToGithubForm() {
     if (!cutoutResult || !isGithubConfigured) return;
     const base = cutoutResult.name.replace(/\.[^.]+$/, '') + '-cutout.png';
-    const fileName = window.prompt(t.signatureStep.saveToGithubPrompt, base);
-    if (!fileName || !fileName.trim()) return;
+    setSaveGithubFilename(base);
+    setUploadSuccessMsg(null);
+    setShowSaveGithubForm(true);
+  }
+
+  async function confirmSaveToGithub(e: React.FormEvent) {
+    e.preventDefault();
+    if (!cutoutResult || !isGithubConfigured || !saveGithubFilename.trim()) return;
 
     setUploadingGithub(true);
     setUploadSuccessMsg(null);
     try {
       const res = await window.signPdfApi.uploadGithubSignature(
-        fileName.trim(),
+        saveGithubFilename.trim(),
         cutoutResult.pngBytes,
       );
       setUploadSuccessMsg(`${t.signatureStep.savedToGithubOk} ${res.path}`);
-      if (sourceTab === 'github') {
-        void loadGithubList();
-      }
+      setShowSaveGithubForm(false);
+      await loadGithubList();
     } catch (err) {
       onError(err instanceof Error ? err.message : String(err));
     } finally {
@@ -548,6 +555,58 @@ export function SignaturePicker({
             </div>
           )}
 
+          {showSaveGithubForm && cutoutResult && (
+            <form
+              onSubmit={confirmSaveToGithub}
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 8,
+                padding: 12,
+                borderRadius: 10,
+                background: 'rgba(15, 23, 42, 0.75)',
+                border: '1px solid #3b82f6',
+              }}
+            >
+              <label style={{ fontSize: 12.5, color: '#cbd5e1' }}>
+                {t.signatureStep.saveToGithubPrompt}
+              </label>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                <input
+                  type="text"
+                  value={saveGithubFilename}
+                  onChange={(e) => setSaveGithubFilename(e.target.value)}
+                  autoFocus
+                  style={{
+                    flex: 1,
+                    minWidth: 180,
+                    background: '#0b1120',
+                    border: '1px solid #2e3b52',
+                    color: '#f1f5f9',
+                    padding: '7px 10px',
+                    borderRadius: 8,
+                    fontSize: 13,
+                  }}
+                />
+                <button
+                  type="submit"
+                  className="btn btn-primary"
+                  disabled={uploadingGithub || !saveGithubFilename.trim()}
+                >
+                  {uploadingGithub ? '...' : t.githubModal.saveBtn}
+                </button>
+                <button
+                  type="button"
+                  className="btn"
+                  onClick={() => setShowSaveGithubForm(false)}
+                  disabled={uploadingGithub}
+                >
+                  {t.githubModal.cancelBtn}
+                </button>
+              </div>
+            </form>
+          )}
+
           <div
             style={{
               display: 'flex',
@@ -561,7 +620,7 @@ export function SignaturePicker({
               <button
                 type="button"
                 className="btn"
-                onClick={handleSaveToGithub}
+                onClick={openSaveToGithubForm}
                 disabled={uploadingGithub}
               >
                 <CloudUpload size={15} />
